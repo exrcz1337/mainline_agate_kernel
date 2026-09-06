@@ -1,0 +1,162 @@
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+/*
+ * Copyright (c) 2026 mainlineagate contributors
+ *
+ * Device tree source for Xiaomi 11T (agate) - MediaTek MT6893
+ */
+
+/dts-v1/;
+#include "mt6893.dtsi"
+
+/ {
+	model = "Xiaomi 11T";
+	compatible = "mediatek,MT6893", "xiaomi,agate", "mediatek,mt6893";
+
+	aliases {
+		serial0 = &uart0;
+		chosen = "/chosen";
+	};
+
+	chosen: chosen {
+		kaslr-seed = <0x00 0x00>;
+		stdout-path = "serial0:921600n8";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		framebuffer0: framebuffer@7e020000 {
+			compatible = "simple-framebuffer";
+			reg = <0 0x7e020000 0 0x01be0000>;
+			width = <1080>;
+			height = <2400>;
+			stride = <4320>;
+			format = "a8r8g8b8";
+		};
+	};
+
+	memory {
+		device_type = "memory";
+		reg = <0 0x40000000 0 0x3e605000>;
+	};
+
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		/* Display Framebuffer allocated by bootloader */
+		fb_reserved: framebuffer@7e020000 {
+			reg = <0 0x7e020000 0 0x01be0000>;
+			no-map;
+		};
+
+		/* Ramoops / Pstore (extracted from stock cmdline) */
+		ramoops@48090000 {
+			compatible = "ramoops";
+			reg = <0 0x48090000 0 0xe0000>;
+			record-size = <0x40000>;
+			console-size = <0x40000>;
+			pmsg-size = <0x10000>;
+			ecc-size = <0>;
+			no-map;
+		};
+
+		ion-carveout-heap {
+			compatible = "mediatek,ion-carveout-heap";
+			no-map;
+			size = <0 0xc000>;
+			alignment = <0 0x1000>;
+			alloc-ranges = <0 0x40000000 0 0x80000000>;
+		};
+
+		consys_mem: consys-reserve-memory {
+			compatible = "mediatek,consys-reserve-memory";
+			no-map;
+			size = <0 0x450000>;
+			alignment = <0 0x100000>;
+			alloc-ranges = <0 0x50000000 0 0x40000000>;
+		};
+
+		wifi_mem: wifi-reserve-memory {
+			compatible = "shared-dma-pool";
+			no-map;
+			size = <0 0xf20000>;
+			alignment = <0 0x1000000>;
+			alloc-ranges = <0 0x40000000 0 0x80000000>;
+		};
+
+		gps_mem: gps-reserve-memory {
+			compatible = "mediatek,gps-reserve-memory";
+			no-map;
+			size = <0 0x100000>;
+			alignment = <0 0x100000>;
+			alloc-ranges = <0 0x40000000 0 0x80000000>;
+		};
+
+		soter-shared-mem {
+			compatible = "microtrust,shared_mem";
+			no-map;
+			size = <0 0xc00000>;
+			alignment = <0 0x1000000>;
+			alloc-ranges = <0 0x40000000 0 0x50000000>;
+		};
+
+		reserve-memory-sspm_share {
+			compatible = "mediatek,reserve-memory-sspm_share";
+			no-map;
+			status = "okay";
+			size = <0 0x910000>;
+			alignment = <0 0x10000>;
+			alloc-ranges = <0 0x40000000 0 0x60000000>;
+		};
+
+		reserve-memory-adsp_share {
+			compatible = "mediatek,reserve-memory-adsp_share";
+			no-map;
+			size = <0 0x1000000>;
+			alloc-ranges = <0 0x40000000 0 0x40000000>;
+			alignment = <0 0x10000>;
+		};
+
+		reserve-memory-scp_share {
+			compatible = "mediatek,reserve-memory-scp_share";
+			no-map;
+			size = <0 0x500000>;
+			alignment = <0 0x1000000>;
+			alloc-ranges = <0 0x50000000 0 0x40000000>;
+		};
+
+		reserve-memory-mcupm_share {
+			compatible = "mediatek,reserve-memory-mcupm_share";
+			no-map;
+			status = "okay";
+			size = <0 0x200000>;
+			alignment = <0 0x10000>;
+			alloc-ranges = <0 0x40000000 0 0x60000000>;
+		};
+
+		ssmr_cma_mem: ssmr-reserved-cma_memory {
+			compatible = "shared-dma-pool";
+			reusable;
+			size = <0 0x10000000>;
+			alignment = <0 0x1000000>;
+			alloc-ranges = <0 0xc0000000 0 0x10000000>;
+		};
+	};
+
+	gpio-keys {
+		compatible = "gpio-keys";
+
+		/* Volume buttons — GPIOs to be determined from stock DTS */
+		/* key-volume-up {
+			label = "Volume Up";
+			linux,code = <115>; // KEY_VOLUMEUP
+			gpios = <&pio TBD GPIO_ACTIVE_LOW>;
+			wakeup-source;
+		}; */
+	};
+};
+
+&uart0 {
+	status = "okay";
+};
