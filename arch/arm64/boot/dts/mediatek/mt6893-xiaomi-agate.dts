@@ -302,5 +302,52 @@
 	status = "okay";
 };
 
+&lvts_ap {
+	status = "okay";
+};
+
+&camsys {
+	status = "okay";
+};
+
+&spi1 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	fingerprint@0 {
+		compatible = "goodix,goodix-fp";
+		reg = <0>;
+		spi-max-frequency = <8000000>;
+		interrupt-parent = <&pio>;
+		interrupts = <15 IRQ_TYPE_EDGE_RISING>;
+		reset-gpios = <&pio 14 GPIO_ACTIVE_HIGH>;
+		status = "okay";
+	};
+};
+
+&i2c4 {
+	status = "okay";
+
+	wl2866d1_pm: pmic@28 {
+		compatible = "willsemi,wl2866d1";
+		reg = <0x28>;
+		status = "okay";
+	};
+};
+
+&i2c9 {
+	status = "okay";
+
+	haptic@5a {
+		compatible = "awinic,aw8697_haptic";
+		reg = <0x5a>;
+		reset-gpios = <&pio 129 GPIO_ACTIVE_LOW>;
+		irq-gpios = <&pio 22 GPIO_ACTIVE_HIGH>;
+		status = "okay";
+	};
+};
+
+
 
 
