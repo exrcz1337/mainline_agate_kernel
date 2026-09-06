@@ -266,4 +266,41 @@
 	};
 };
 
+&i2c7 {
+	status = "okay";
+
+	cs35l41_bottom: speaker-amp@40 {
+		compatible = "cirrus,cs35l41";
+		reg = <0x40>;
+		interrupt-parent = <&pio>;
+		interrupts = <31 IRQ_TYPE_LEVEL_LOW>;
+		reset-gpios = <&pio 30 GPIO_ACTIVE_LOW>;
+		#sound-dai-cells = <0>;
+		status = "okay";
+	};
+
+	cs35l41_top: speaker-amp@42 {
+		compatible = "cirrus,cs35l41";
+		reg = <0x42>;
+		interrupt-parent = <&pio>;
+		interrupts = <113 IRQ_TYPE_LEVEL_LOW>;
+		reset-gpios = <&pio 30 GPIO_ACTIVE_LOW>;
+		#sound-dai-cells = <0>;
+		status = "okay";
+	};
+};
+
+&afe {
+	status = "okay";
+};
+
+&gpu {
+	status = "okay";
+};
+
+&consys {
+	status = "okay";
+};
+
+
 
