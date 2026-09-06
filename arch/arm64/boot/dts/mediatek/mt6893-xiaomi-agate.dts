@@ -7,6 +7,7 @@
 
 /dts-v1/;
 #include <dt-bindings/input/input.h>
+#include <dt-bindings/gpio/gpio.h>
 #include "mt6893.dtsi"
 #include "mt6359.dtsi"
 
@@ -149,13 +150,19 @@
 	gpio-keys {
 		compatible = "gpio-keys";
 
-		/* Volume buttons — GPIOs to be determined from stock DTS */
-		/* key-volume-up {
-			label = "Volume Up";
-			linux,code = <115>; // KEY_VOLUMEUP
-			gpios = <&pio TBD GPIO_ACTIVE_LOW>;
+		trigger-left {
+			label = "Game Trigger Left";
+			linux,code = <BTN_TL2>;
+			gpios = <&pio 111 GPIO_ACTIVE_LOW>;
 			wakeup-source;
-		}; */
+		};
+
+		trigger-right {
+			label = "Game Trigger Right";
+			linux,code = <BTN_TR2>;
+			gpios = <&pio 112 GPIO_ACTIVE_LOW>;
+			wakeup-source;
+		};
 	};
 };
 
@@ -185,3 +192,54 @@
 		};
 	};
 };
+
+&spi6 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	touchscreen@0 {
+		compatible = "st,fts", "st,spi";
+		reg = <0>;
+		interrupt-parent = <&pio>;
+		interrupts = <21 IRQ_TYPE_EDGE_FALLING>;
+		reset-gpios = <&pio 20 GPIO_ACTIVE_LOW>;
+		dvdd-gpios = <&pio 27 GPIO_ACTIVE_HIGH>;
+		spi-max-frequency = <6000000>;
+		touchscreen-size-x = <1080>;
+		touchscreen-size-y = <2400>;
+		status = "okay";
+	};
+};
+
+&mipi_tx0 {
+	status = "okay";
+};
+
+&dsi0 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	panel@0 {
+		compatible = "k11t_42_02_0a_dsc_cmd,lcm", "simple-panel-dsi";
+		reg = <0>;
+		te-gpios = <&pio 41 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 42 GPIO_ACTIVE_LOW>;
+		dvdd-gpios = <&pio 102 GPIO_ACTIVE_HIGH>;
+		status = "okay";
+
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&dsi_out>;
+			};
+		};
+	};
+
+	port {
+		dsi_out: endpoint {
+			remote-endpoint = <&panel_in>;
+		};
+	};
+};
+
