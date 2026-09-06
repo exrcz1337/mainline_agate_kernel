@@ -85,11 +85,6 @@
 	 *  x21        primary_entry() .. start_kernel()        FDT pointer passed at boot in x0
 	 */
 SYM_CODE_START(primary_entry)
-	movz	x0, #0x0008
-	movk	x0, #0x8400, lsl #16
-	smc	#0
-1:	b	1b
-
 	bl	record_mmu_state
 	bl	preserve_boot_args
 
