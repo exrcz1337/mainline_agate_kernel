@@ -376,6 +376,17 @@ config DRM_PANEL_JDI_R63452
 	  Say Y here if you want to enable support for the JDI R63452
 	  DSI command mode panel as found in Xiaomi Mi 5 Devices.
 
+config DRM_PANEL_K11T_42_02_0A_DSC_CMD
+	tristate "Xiaomi 11T (agate) BOE/CSOT AMOLED panel (k11t DSC command mode)"
+	depends on OF
+	depends on DRM_MIPI_DSI
+	depends on BACKLIGHT_CLASS_DEVICE
+	help
+	  Say Y here to enable support for the BOE/CSOT AMOLED display panel
+	  used in the Xiaomi 11T (agate) smartphone. The panel is 6.67" FHD+
+	  (1080x2400), supports 60 and 120 Hz refresh rates, and uses MIPI DSI
+	  command mode with DSC 1.0 compression (3:1 ratio).
+
 config DRM_PANEL_KHADAS_TS050
 	tristate "Khadas TS050 panel"
 	depends on OF

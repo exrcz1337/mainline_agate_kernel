@@ -909,5 +909,58 @@
 			power-domains = <&spm MT6893_POWER_DOMAIN_CAM>;
 			status = "disabled";
 		};
+
+		/* DVFSRC — Dynamic Voltage/Frequency Scaling Resource Controller */
+		dvfsrc: dvfsrc@10012000 {
+			compatible = "mediatek,mt6893-dvfsrc",
+				     "mediatek,mt6873-dvfsrc";
+			reg = <0 0x10012000 0 0x1000>;
+			status = "disabled";
+		};
+
+		/* CPUFreq Hardware (DVFS coprocessor interface) */
+		cpufreq-hw {
+			compatible = "mediatek,cpufreq-hw";
+			#freq-domain-cells = <1>;
+		};
+	};
+
+	/* Thermal zones for CPU clusters */
+	thermal-zones {
+		cpu-thermal {
+			polling-delay-passive = <250>;
+			polling-delay = <1000>;
+
+			thermal-sensors = <&lvts_ap 0>;
+
+			trips {
+				cpu_alert0: trip-point0 {
+					temperature = <85000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				cpu_crit: trip-point1 {
+					temperature = <120000>;
+					hysteresis = <2000>;
+					type = "critical";
+				};
+			};
+		};
+
+		gpu-thermal {
+			polling-delay-passive = <250>;
+			polling-delay = <1000>;
+
+			thermal-sensors = <&lvts_ap 1>;
+
+			trips {
+				gpu_alert0: trip-point0 {
+					temperature = <90000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+			};
+		};
 	};
 };

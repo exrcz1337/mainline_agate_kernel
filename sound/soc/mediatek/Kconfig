@@ -303,6 +303,21 @@ config SND_SOC_MT8192_MT6359_RT1015_RT5682
 	  Select Y if you have such device.
 	  If unsure select "N".
 
+
+config SND_SOC_MT6893
+	tristate "ASoC Audio driver for MT6893 (Xiaomi 11T) with MT6359 and CS35L41"
+	depends on I2C && SPI && GPIOLIB
+	depends on ARCH_MEDIATEK
+	depends on SND_SOC_MT8192 && MTK_PMIC_WRAP
+	select SND_SOC_MT6359
+	select SND_SOC_CS35L41_I2C
+	help
+	  This adds ASoC machine driver for the Xiaomi 11T (agate) smartphone
+	  based on the MediaTek MT6893 SoC. The audio path uses the MT6893 AFE
+	  (Audio Front End, register-compatible with MT8192), MT6359 built-in
+	  PMIC codec, and dual Cirrus CS35L41 smart power amplifiers on I2C7.
+	  Select Y if you have a Xiaomi 11T device.
+
 config SND_SOC_MT8195
 	tristate "ASoC support for Mediatek MT8195 chip"
 	depends on ARCH_MEDIATEK || COMPILE_TEST

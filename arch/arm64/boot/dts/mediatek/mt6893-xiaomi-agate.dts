@@ -348,6 +348,17 @@
 	};
 };
 
+/* Sound card: MT6893 AFE + MT6359 codec + 2x CS35L41 smart amps */
+/ {
+	sound {
+		compatible = "mediatek,mt6893-mt6359-cs35l41";
+		model = "mt6893-mt6359-cs35l41";
 
+		mediatek,platform = <&afe>;
 
+		audio-routing =
+			"CS35L41 Top SPK", "cs35l41_top SPK",
+			"CS35L41 Bot SPK", "cs35l41_bottom SPK";
+	};
+};
 
